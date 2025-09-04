@@ -1,0 +1,35 @@
+CREATE TABLE Clientes (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cnpj VARCHAR(20) UNIQUE,
+    plano VARCHAR(50), -- Ex: Básico, Pro
+    ativo BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE Usuarios (
+    id SERIAL PRIMARY KEY,
+    cliente_id INT REFERENCES Clientes(id),
+    nome VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    senha TEXT NOT NULL,
+    nivel_acesso VARCHAR(20) -- admin, inspetor
+);
+
+CREATE TABLE Extintores (
+    id SERIAL PRIMARY KEY,
+    cliente_id INT REFERENCES Clientes(id),
+    setor VARCHAR(50),
+    tipo VARCHAR(50),
+    validade DATE,
+    ultimo_teste DATE,
+    qr_code_url TEXT
+);
+
+CREATE TABLE Inspecoes (
+    id SERIAL PRIMARY KEY,
+    cliente_id INT REFERENCES Clientes(id),
+    extintor_id INT REFERENCES Extintores(id),
+    data_inspecao DATE DEFAULT CURRENT_DATE,
+    status VARCHAR(20),
+    observacoes TEXT
+);
