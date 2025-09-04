@@ -1,11 +1,47 @@
-![](https://raw.githubusercontent.com/appsmithorg/appsmith/release/static/appsmith_logo_primary.png)
+# 🧯 Sistema de Inspeção de Extintores (Appsmith SaaS)
 
-This app is built using Appsmith. Turn any datasource into an internal app in minutes. Appsmith lets you drag-and-drop components to build dashboards, write logic with JavaScript objects and connect to any API, database or GraphQL source.
+Este projeto é um *sistema de gestão de inspeção de extintores* desenvolvido em *[Appsmith](https://appsmith.com)* no modelo *SaaS*.  
+O sistema permite cadastro de extintores, geração de QR Codes, registro de inspeções e emissão de relatórios.
 
-![](https://raw.githubusercontent.com/appsmithorg/appsmith/release/static/images/integrations.png)
+---
 
-### [Github](https://github.com/appsmithorg/appsmith) • [Docs](https://docs.appsmith.com/?utm_source=github&utm_medium=social&utm_content=appsmith_docs&utm_campaign=null&utm_term=appsmith_docs) • [Community](https://community.appsmith.com/) • [Tutorials](https://github.com/appsmithorg/appsmith/tree/update/readme#tutorials) • [Youtube](https://www.youtube.com/appsmith) • [Discord](https://discord.gg/rBTTVJp)
+## 🚀 Funcionalidades
 
-##### You can visit the application using the below link
+- Login seguro (com hash de senha no banco).
+- Cadastro de clientes (multi-tenant SaaS).
+- Cadastro e gerenciamento de extintores.
+- Geração automática de *QR Code* para cada extintor.
+- Registro de inspeções com status e observações.
+- Relatórios exportáveis (CSV/Excel).
+- Suporte a múltiplos clientes no mesmo banco (*multi-tenant*).
 
-###### [![](https://assets.appsmith.com/git-sync/Buttons.svg) ](https://app.appsmith.com/applications/68b9bb072601013e053444dc/pages/68b9bb072601013e053444de) [![](https://assets.appsmith.com/git-sync/Buttons2.svg)](https://app.appsmith.com/applications/68b9bb072601013e053444dc/pages/68b9bb072601013e053444de/edit)
+---
+
+## 🗄 Banco de Dados
+
+Este projeto suporta *Postgres* ou *MySQL*.  
+
+### Estrutura das tabelas principais
+- *Clientes* → empresas que utilizam o sistema.  
+- *Usuarios* → usuários vinculados a cada cliente.  
+- *Extintores* → cadastro dos equipamentos.  
+- *Inspecoes* → histórico de inspeções.  
+
+> Script SQL completo disponível em: docs/database.sql
+
+---
+
+## 🔑 Segurança
+
+- As senhas são salvas com *hash (bcrypt/pgcrypto)*.  
+- Nunca armazene senha em texto puro.  
+- Recomenda-se configurar variáveis de ambiente (.env ou secrets.env) para credenciais do banco.
+
+---
+
+## 📥 Importar no Appsmith
+
+1. Acesse seu *Appsmith Cloud* ou instância própria (Docker).  
+2. Clique em *Create New → Import App*.  
+3. Carregue o arquivo:  
+4.
